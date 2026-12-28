@@ -31,7 +31,7 @@ import tb_engine as eng  # noqa: E402
 import tb_latin  # noqa: E402
 from tb_engine import ASC, CAP, DSC, STYLES, XH, Kit, area, flatten, reverse, tmap  # noqa: E402
 
-VERSION = "1.000"
+VERSION = "1.001"
 G = dict(tb_latin.G)
 import tb_math  # noqa: E402
 import tb_marks  # noqa: E402
@@ -519,7 +519,10 @@ def build_font(key, folder=None, exts=("ttf", "otf", "woff2")):
     names = {"familyName": st.family, "styleName": "Regular", "uniqueFontIdentifier": f"{ps};{VERSION}",
              "fullName": f"{st.family} Regular", "psName": ps, "version": f"Version {VERSION}",
              "designer": "Trabeo type project", "description": "Trabeo: post-and-beam display typeface family with Latin, Greek and mathematics.",
-             "copyright": "Private build. Licence not decided."}
+             "copyright": "Copyright 2026 The Trabeo Project Authors (https://github.com/newton313313/trabeo)",
+             "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1. "
+                                   "This license is available with a FAQ at: https://openfontlicense.org",
+             "licenseInfoURL": "https://openfontlicense.org"}
     bs = [bounds(c) for c, _ in shapes.values() if c]
     ymin, ymax = min(b[1] for b in bs), max(b[3] for b in bs)
     done = []

@@ -1,16 +1,24 @@
 # Trabeo —— 橫樑與短豎的拉丁字型
 
-（本檔的相對路徑以這個資料夾 `manim\projects\art\trabeo\` 為基準；指令的執行資料夾寫在每段前面。）
+![Trabeo family](samples/family.png)
 
-一套自製的拉丁／希臘／數學字型，靈感來自一張把同一個漢字畫成許多種造型的課堂參考圖。
+**Trabeo** is a free display typeface built from beams and posts: one main style and six variants (Bolt, Step, Leaf, Star, Split, Line).
+Each has 766 glyphs covering Latin, Western and Central European letters, Greek and common mathematical symbols.
+Licensed under the [SIL Open Font License 1.1](OFL.txt). To install, download the `.ttf` files in [`fonts/`](fonts) and open them.
+The rest of this file is in Traditional Chinese.
+
+（本檔的相對路徑以這個資料夾為基準，在作者的電腦上是 `manim\projects\art\trabeo\`；指令的執行資料夾寫在每段前面。）
+
+一套自製的拉丁／希臘／數學字型，靈感來自一張把同一個漢字畫成許多種造型的參考圖。
 那張圖每一格各有一種處理筆畫的手法；這裡把手法拆出來，用在英文字母、歐陸字母、希臘字母和數學符號上。
 
 - 主樣式 **Trabeo**（方筆），加上六款變體：**Bolt** 閃電、**Step** 階梯、**Leaf** 飄葉、**Star** 星焰、**Split** 剖縫、**Line** 格線。
 - 每款都畫了同樣的 766 個字；另有空白字元和組合用重音，共 787 個碼位。
 - 名稱取自拉丁文 trabs（樑）。2026-12-28 查過網路與本機字型清單，沒有找到同名字型。
-- 版本 1.000（2026-12-28）。
+- 版本 1.001（2026-12-28）。1.001 只加上授權文字，字形和 1.000 相同。
 
-> **授權：使用者還沒決定，目前當作私人使用**，請先不要散布（GitHub 上的 repo 也因此設為私人）。字型檔的名稱表裡也寫了 “Private build. Licence not decided.”
+> **授權：SIL Open Font License 1.1**（使用者 2026-12-28 決定），全文在 `OFL.txt`。字型檔和產生它的程式都適用。
+> 可以免費使用（包括商用）、修改、再散布；不能把字型檔單獨拿去賣；改作的字型也要用 OFL。沒有保留字型名稱。
 >
 > 參考圖（圖上標示 ©YINGSTAR｜文字歷史｜文字風景）只取造型手法，沒有描圖，字型裡也沒有放漢字。
 > 圖只留在本機 `ref\`，已列入 `.gitignore`，不外傳也不上傳 GitHub。
@@ -19,6 +27,8 @@
 
 | 位置 | 內容 |
 |---|---|
+| `OFL.txt` | 授權全文 |
+| `samples\` | 給 GitHub 頁面看的四張縮小樣張 |
 | `fonts\` | 七款字型，各有 `.ttf`（安裝用）、`.otf`、`.woff2`（網頁用） |
 | `plates\` | 21 張 3840×2160 樣張（不進 git，可重畫） |
 | `codes\` | 全部程式：字形、字型產生、檢查、樣張 |
@@ -33,6 +43,12 @@
 | `11_languages`、`12_languages_leaf` | 二十多種歐陸語言例句（主樣式、Leaf） |
 | `13_math`、`14_math_line` | 希臘文例句與數學式（主樣式、Line） |
 | `15_charset_base` … `21_charset_line` | 每款的字集總表 |
+
+歐陸語言與數學：
+
+![Languages](samples/languages.png)
+
+![Mathematics](samples/math.png)
 
 ## 二、設計規則
 
@@ -75,7 +91,9 @@
 | 左下剖縫、扇形弧筆 | 粗柱中間開一條縫、末端張成扇形 | M W m w 的中柱；C G S c 的彎端 | **Split** |
 | 右下一組等粗線變體 | 等粗、筆畫互相穿出、樑的數目可變 | A 的雙橫樑、E 的四橫樑、0 的中點 | **Line** |
 
-圖示版在 `plates\trabeo_03_mapping_v1.png`。
+圖示版：
+
+![Mapping](samples/mapping.png)
 
 ## 四、字集
 
@@ -174,7 +192,7 @@ h1 { font-family: Trabeo; font-feature-settings: "ss03"; }   /* 飄葉 */
 程式分工：`tb_engine.py` 筆畫引擎與七款的收筆；`tb_latin.py` 拉丁字母、數字、標點、貨幣；`tb_math.py` 希臘與數學；
 `tb_marks.py` 重音；`trabeo_font.py` 字集、字距、產生字型、`register()`。
 
-## 八、檢查結果（2026-12-28，版本 1.000）
+## 八、檢查結果（2026-12-28，版本 1.001）
 
 **機械檢查，七款全部通過：**
 
