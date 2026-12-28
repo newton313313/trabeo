@@ -12,7 +12,7 @@
 主要函數：
     outline(ch, key)        一個字 → (輪廓 list, 字寬)
     build_font(key, dir)    寫出一個字族的 TTF、OTF、WOFF2
-    register(folder=None)   讓 ManimGL（Pango）在本程序看得到；回傳 {鍵: 字族名稱}
+    register(*keys)         讓 ManimGL（Pango）在本程序看得到；回傳 {鍵: 字族名稱}
     check()                 自我測試（檔案層級的檢查在 check_fonts.py）
 
 模組：tb_engine（幾何與樣式）、tb_latin（拉丁）、tb_math（希臘、數學）、tb_marks（附加記號）。
@@ -232,6 +232,15 @@ def _zone(ch, case, y0, y1):
 _CACHE = {}
 
 
+def home():
+    """(字型資料夾, 外框快取資料夾)。原版寫在 ../fonts、codes/_cache；收進別的套件（combkit）時沒有 ../fonts，改寫到使用者的 ~/.cache。"""
+    here = Path(__file__).resolve().parent
+    if (here.parent / "fonts").is_dir():
+        return here.parent / "fonts", here / "_cache"
+    d = Path.home() / ".cache" / f"trabeo_{VERSION}"
+    return d, d / "_cache"
+
+
 def _stamp():
     """程式碼的指紋：任何一個模組改了，外框快取就作廢。"""
     import hashlib
@@ -242,16 +251,16 @@ def _stamp():
 
 
 def load_cache(key):
-    """讀（沒有就算並存）一個樣式的全部外框，存在 codes/_cache/。"""
+    """讀（沒有就算並存）一個樣式的全部外框，存在 home() 的快取資料夾。"""
     import pickle
-    d = Path(__file__).resolve().parent / "_cache"
+    d = home()[1]
     p = d / f"{key}_{_stamp()}.pkl"
     if p.exists():
         _CACHE.update(pickle.loads(p.read_bytes()))
         return
     for ch in CHARSET:
         outline(ch, key)
-    d.mkdir(exist_ok=True)
+    d.mkdir(parents=True, exist_ok=True)
     for old in d.glob(f"{key}_*.pkl"):
         old.unlink()
     p.write_bytes(pickle.dumps({k: v for k, v in _CACHE.items() if k[1] == key}))
@@ -489,7 +498,7 @@ def _now():
 
 
 def font_path(key, folder=None, ext="ttf"):
-    folder = Path(folder) if folder else Path(__file__).resolve().parents[1] / "fonts"
+    folder = Path(folder) if folder else home()[0]
     return folder / f"{STYLES[key].family.replace(' ', '')}-Regular.{ext}"
 
 
@@ -582,18 +591,22 @@ def build_font(key, folder=None, exts=("ttf", "otf", "woff2")):
     return done
 
 
-def register(*keys, folder=None):
+def register(*keys, folder=None, force=False):
     """讓本程序的 Pango（ManimGL 的 Text）看得到字型，不必先安裝到 Windows；回傳 {鍵: 字族名稱}。
     register("base", "line") 只登記需要的款式；不給就是七款全部。
-    manimpango 每多登記一個字型，每一段「新的」文字就多花約 3 秒（算過的會存進 ManimGL 的快取），所以用幾款就登記幾款。"""
+    manimpango 每多登記一個字型，每一段「新的」文字就多花約 3 秒（算過的會存進 ManimGL 的快取），所以用幾款就登記幾款。
+    已經安裝到 Windows 的款式不用登記，直接略過；剛重建、還沒重新安裝時用 force=True 強迫用檔案。"""
     import manimpango
     out = {}
+    have = () if force else set(manimpango.list_fonts())
     for k in keys or STYLES:
+        out[k] = STYLES[k].family
+        if out[k] in have:
+            continue
         p = font_path(k, folder)
         if not p.exists():
             build_font(k, folder, ("ttf",))
         manimpango.register_font(str(p))
-        out[k] = STYLES[k].family
     return out
 
 

@@ -133,6 +133,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install_fonts.ps1
 
 3. 它只裝給目前使用者，不需要管理員，最後會列出 Windows 看得到的 Trabeo 字型。
 4. 解除安裝：同一行最後加 ` -Remove`。
+5. 換新版時腳本會先移除舊版再裝。不要直接把新檔蓋過舊檔：DirectWrite 會說「找不到檔案」，Word、瀏覽器、ManimGL 都用不了那一款（2026-12-28 遇過，移除再裝就好）。
 
 也可以在檔案總管裡全選 `fonts\*.ttf`，按右鍵選「安裝」。
 
@@ -155,7 +156,7 @@ import trabeo_font
 trabeo_font.register("base", "line")       # 只登記要用的款式：base bolt step leaf star split line
 ```
 
-- 臨時登記很慢：manimpango 每多登記一款，每段新文字約多 3 秒。算過的文字會從快取讀。常用的話建議安裝。
+- 臨時登記很慢：manimpango 每多登記一款，每段新文字約多 3 秒。算過的文字會從快取讀。已安裝的字型沒有這個問題（實測每段約 0.1 秒，和 Arial 一樣），`register` 也會自動略過它們；剛重建、還沒重新安裝時用 `register("base", force=True)`。
 - 字型改版後，ManimGL 會繼續用快取裡的舊字形。這時要跑 `manimgl --clear-cache`。
 - `Text` 不能直接開 `ss01`。要變體就直接用該款的字型名稱。
 - 複雜的數學式仍建議用 `Tex`。這套字型沒有 LaTeX 用的數學表。
@@ -172,6 +173,9 @@ ImageFont.truetype("fonts/TrabeoBolt-Regular.ttf", 120)
 @font-face { font-family: Trabeo; src: url(fonts/Trabeo-Regular.woff2); }
 h1 { font-family: Trabeo; font-feature-settings: "ss03"; }   /* 飄葉 */
 ```
+
+**combkit（1.303.0 起）：** `combkit.trabeo_text`（排字、SVG、登記）與 `combkit.draw.trabeo_draw`（不經過 Pango 的字、七款之間變形）。
+字形程式改過之後，在 `projects\combkit` 裡執行 `python tools/sync_from_trabeo.py`。
 
 ## 七、重建與檢查
 
@@ -208,7 +212,7 @@ h1 { font-family: Trabeo; font-feature-settings: "ss03"; }   /* 飄葉 */
 **沒有檢查：**
 
 - 已用 `install_fonts.ps1` 安裝，Windows 字型清單看得到七款；但還沒在 Word、瀏覽器、Illustrator 等軟體裡實際打字試過。
-- `install_fonts.ps1 -Remove`（解除安裝）沒有執行過。
+- 沒有在別台電腦上安裝過（安裝、移除、換新版在這台 Windows 11 都執行過）。
 - 沒有印出來看過，也沒試過 macOS、Linux。
 
 ## 九、已知限制
