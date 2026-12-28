@@ -1,0 +1,11 @@
+plates/
+previews/
+video/
+codes/renders/
+codes/latex_cache/
+codes/__pycache__/
+codes/scenes/__pycache__/
+ref/*.webp
+ref/*.png
+ref/*.jpg
+codes/_cache/

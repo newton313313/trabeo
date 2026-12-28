@@ -1,0 +1,13 @@
+# NOTE: keep this file ASCII-only. ManimGL reads it with the system default
+# encoding (cp950 on Traditional-Chinese Windows), so non-ASCII text breaks it.
+# Run manimgl from inside codes/ so this file is picked up.
+directories:
+  base: ""
+  cache: "latex_cache/diskcache"
+  subdirs:
+    output: "renders"
+camera:
+  background_color: "#1F1A1A"
+  fps: 30
+text:
+  font: "Microsoft JhengHei"
